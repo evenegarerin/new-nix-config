@@ -3,7 +3,7 @@ import Quickshell
 ShellRoot {
   Bar {}
 
-  VisualKeys {}
+  // VisualKeys {}
 
   SessionRestore {}
 }
