@@ -99,7 +99,6 @@
       # wlr-randr
       # usbutils
       grim
-      lazygit
       lazydocker
       secretspec
       docker

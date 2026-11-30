@@ -24,6 +24,7 @@
     ./configuration/features/hyprland.nix
     ./configuration/features/imv.nix
     ./configuration/features/keyd.nix
+    ./configuration/features/lazygit.nix
     ./configuration/features/kitty.nix
     ./configuration/features/neovim.nix
     ./configuration/features/pcmanfm.nix
