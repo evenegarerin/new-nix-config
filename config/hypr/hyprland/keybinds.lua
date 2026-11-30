@@ -3,7 +3,7 @@
 
 local mainMod = require("hyprland.common").mainMod
 
-hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty"), { description = "Launch kitty" })
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty --single-instance"), { description = "Launch kitty" })
 
 hl.bind(mainMod .. " + Q", function()
   local active = hl.get_active_window()
