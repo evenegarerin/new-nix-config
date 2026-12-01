@@ -5,28 +5,32 @@ local common = require("hyprland.common")
 local mainMod = common.mainMod
 local standard_workspaces = common.standard_workspaces
 
-hl.bind(mainMod .. " + J", hl.dsp.focus({ workspace = "m-1" }), { description = "Focus ws down" })
-hl.bind(mainMod .. " + K", function()
+-- Next workspace up: the next existing one on this monitor, or a fresh one if we're on the last
+local function ws_up_target()
   local current = hl.get_active_workspace()
 
   if current ~= nil and not current.special and current.windows > 0 and current.id < standard_workspaces then
-    local is_last = true
-
     for _, w in ipairs(hl.get_workspaces()) do
       if not w.special and w.monitor == current.monitor and w.id > current.id then
-        is_last = false
-        break
+        return "m+1"
       end
     end
 
-    if is_last then
-      hl.dispatch(hl.dsp.focus({ workspace = current.id + 1 }))
-      return
-    end
+    return current.id + 1
   end
 
-  hl.dispatch(hl.dsp.focus({ workspace = "m+1" }))
+  return "m+1"
+end
+
+hl.bind(mainMod .. " + J", hl.dsp.focus({ workspace = "m-1" }), { description = "Focus ws down" })
+hl.bind(mainMod .. " + K", function()
+  hl.dispatch(hl.dsp.focus({ workspace = ws_up_target() }))
 end, { description = "Focus ws up" })
+
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ workspace = "m-1" }), { description = "Move window ws down" })
+hl.bind(mainMod .. " + SHIFT + K", function()
+  hl.dispatch(hl.dsp.window.move({ workspace = ws_up_target() }))
+end, { description = "Move window ws up" })
 
 for i = 1, standard_workspaces do
   local key = i % standard_workspaces -- 10 maps to key 0
