@@ -8,6 +8,14 @@
 let
   cfg = config.services.hyprland-session-restore;
   scripts = ./hyprland-session-restore;
+  saveFirst =
+    name:
+    lib.hiPrio (
+      pkgs.writeShellScriptBin name ''
+        ${pkgs.coreutils}/bin/timeout 10 ${config.systemd.package}/bin/systemctl --user start hyprland-session-restore-timer.service 2>/dev/null || true
+        exec ${config.systemd.package}/bin/${name} "$@"
+      ''
+    );
 in
 {
   options.services.hyprland-session-restore = {
@@ -15,6 +23,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    environment.systemPackages = map saveFirst [
+      "reboot"
+      "shutdown"
+      "poweroff"
+      "halt"
+    ];
+
     systemd.user.services.hyprland-session-restore = {
       description = "Restore Hyprland session";
       wantedBy = [ "graphical-session.target" ];
