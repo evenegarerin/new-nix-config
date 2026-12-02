@@ -104,4 +104,18 @@ hl.on("window.open_early", function(w)
   end
 end)
 
+hl.on("window.close", function(w)
+  if not w or not w.workspace or w.workspace.name ~= "special:" .. special_ws then
+    return
+  end
+  local sws = hl.get_active_special_workspace()
+  if not sws or sws.name ~= "special:" .. special_ws then
+    return
+  end
+  if sws.windows <= 1 then
+    return
+  end
+  hl.dispatch(hl.dsp.workspace.toggle_special(special_ws))
+end)
+
 return M
