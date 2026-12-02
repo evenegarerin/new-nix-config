@@ -98,6 +98,7 @@ keymap.set("i", "<F11>", "<c-o><cmd>set spell!<cr>", { desc = "toggle spell" })
 keymap.set("n", "c", '"_c')
 keymap.set("n", "C", '"_C')
 keymap.set("n", "cc", '"_cc')
+keymap.set({ "n", "x" }, "d", '"_d')
 keymap.set("x", "c", '"_c')
 
 -- Replace a visual selection without clobbering the register
