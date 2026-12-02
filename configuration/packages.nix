@@ -131,6 +131,7 @@
       udiskie
       nvd
       glab
+      onlyoffice-desktopeditors
     ])
     ++ (with pkgs-unstable; [
     ]);
