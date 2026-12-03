@@ -1,3 +1,5 @@
+bindkey -e
+
 setopt auto_cd
 
 HISTSIZE=50000
@@ -11,12 +13,9 @@ autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
 
-for keymap in viins vicmd; do
-  bindkey -M $keymap '^[[A' up-line-or-beginning-search
-  bindkey -M $keymap '^[OA' up-line-or-beginning-search
-  bindkey -M $keymap '^[[B' down-line-or-beginning-search
-  bindkey -M $keymap '^[OB' down-line-or-beginning-search
-  bindkey -M $keymap '^[[1;5C' forward-word
-  bindkey -M $keymap '^[[1;5D' backward-word
-done
-unset keymap
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
