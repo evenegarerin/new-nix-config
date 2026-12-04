@@ -9,7 +9,6 @@ export const BINDINGS = {
   k: "scrollUp",
   gg: "scrollToTop",
   G: "scrollToBottom",
-  o: "openOmnibar",
   O: "openOmnibarNewTab",
   b: "openOmnibarBookmarks",
   B: "openOmnibarBookmarksNewTab",
@@ -97,7 +96,7 @@ export const BROWSER_COMMANDS = new Set([
 ]);
 
 export const WINDOW_KEYS = new Set([
-  "p", "P", "J", "K", "o", "O", "b", "B", "ge", "t", "x", "T", "m", "V",
+  "p", "P", "J", "K", "O", "b", "B", "ge", "t", "x", "T", "m", "V",
 ]);
 
 const REPEATABLE = new Set(["findNext", "findPrevious", "nextTab", "previousTab"]);

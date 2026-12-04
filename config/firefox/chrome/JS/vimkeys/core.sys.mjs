@@ -7,7 +7,8 @@ import {
 
 export const SETTINGS = {
   hintChars: "sadfjklewcmpgh",
-  scrollStep: 60,
+  pageOverlapPercent: 0.1,
+  pageOverlapPx: 40,
   smoothScroll: true,
 };
 
@@ -279,9 +280,9 @@ export class KeyHandler {
         return undefined;
       }
       case "scrollDown":
-        return this.#scroller.scrollBy(ctx.win, SETTINGS.scrollStep, ctx.code);
+        return this.#scroller.scrollPage(ctx.win, 1, ctx.code);
       case "scrollUp":
-        return this.#scroller.scrollBy(ctx.win, -SETTINGS.scrollStep, ctx.code);
+        return this.#scroller.scrollPage(ctx.win, -1, ctx.code);
       case "scrollToTop":
         return this.#scroller.scrollToEdge(ctx.win, "top");
       case "scrollToBottom":
@@ -322,8 +323,11 @@ function findScrollable(doc) {
 class Scroller {
   #animation = null;
 
-  scrollBy(win, amount, heldCode) {
+  scrollPage(win, direction, heldCode) {
     const el = findScrollable(win.document);
+    const height = el.clientHeight;
+    const overlap = Math.min(height * SETTINGS.pageOverlapPercent, SETTINGS.pageOverlapPx);
+    const amount = direction * Math.max(1, height - overlap);
     if (!SETTINGS.smoothScroll) {
       el.scrollBy({ top: amount, behavior: "instant" });
       return;
