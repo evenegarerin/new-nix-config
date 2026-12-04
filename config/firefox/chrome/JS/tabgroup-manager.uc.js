@@ -12,13 +12,12 @@
 
   const LOG_PREFIX = "[tabgroup-manager]";
   const GROUPS = [
-    { label: "const", color: "blue" },
-    { label: "let", color: "red" },
+    { label: "const", color: "blue", url: "about:support" },
+    { label: "let", color: "red", url: "about:about" },
   ];
   const LAST_LABEL = "let";
   const INBOX_LABEL = "let";
   const KEEP_LABEL = "const";
-  const PLACEHOLDER_URL = "about:newtab";
   const RESTORED_TOPIC = "sessionstore-windows-restored";
   const SKIP_PRIVATE = true;
   const UNNAMED_LABEL = "(unnamed)";
@@ -51,8 +50,8 @@
     return keep;
   }
 
-  function createGroup({ label, color }) {
-    const tab = gBrowser.addTrustedTab(PLACEHOLDER_URL, { skipAnimation: true });
+  function createGroup({ label, color, url }) {
+    const tab = gBrowser.addTrustedTab(url, { skipAnimation: true });
     strays.delete(tab);
     const group = gBrowser.addTabGroup([tab], { label, color });
     if (!group) {
