@@ -77,6 +77,8 @@ local plugin_specs = {
   -- has a guarded block wiring these up -- inert unless this plugin is present.
   { "vim-pandoc/vim-markdownfootnotes", ft = { "markdown" } },
 
+  { "neovimhaskell/haskell-vim", ft = { "haskell", "cabal" } },
+
   -- LaTeX. Compiles with latexmk and views in zathura; `g:matchup_override_vimtex`
   -- below in this file has been waiting for this plugin to exist.
   -- localleader is `\`, so: \ll compile (continuous), \lv forward-search,
