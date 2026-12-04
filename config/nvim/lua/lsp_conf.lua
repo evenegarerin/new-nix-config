@@ -110,6 +110,8 @@ local enabled_lsp_servers = {
 
   pyright = { exe = "pyright-langserver", optional = true },
   ruff = { exe = "ruff", optional = true },
+
+  hls = { exe = "haskell-language-server-wrapper", optional = true },
 }
 
 local missing = {}

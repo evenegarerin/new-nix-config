@@ -96,6 +96,10 @@
       marksman
       pyright
       texlab
+      ghc
+      haskell-language-server
+      ormolu
+      hlint
       # wlr-randr
       # usbutils
       grim

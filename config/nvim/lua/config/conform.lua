@@ -213,6 +213,7 @@ require("conform").setup {
     toml = { "taplo" },
     qml = { "qmlformat" },
     tex = { "latexindent" },
+    haskell = { "ormolu" },
 
     -- Catch-all: any filetype not listed above gets prettier, subject to the
     -- condition on the formatter below.
