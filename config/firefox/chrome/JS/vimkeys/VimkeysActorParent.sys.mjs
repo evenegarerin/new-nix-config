@@ -1,6 +1,6 @@
 import { makeLabels } from "./core.sys.mjs";
 
-const MODES = new Set(["visual", "insert", "hints", "help"]);
+const MODES = new Set(["visual", "caret", "insert", "hints", "help"]);
 const HINT_MESSAGES = new Set(["Vimkeys:hintsStart", "Vimkeys:hintsKey", "Vimkeys:hintsCancel"]);
 const hintSessions = new Map();
 

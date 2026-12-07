@@ -23,6 +23,10 @@
       "{7be2ba16-0f1e-4d93-9ebc-5164397477a9}": {
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/videospeed/latest.xpi",
         "installation_mode": "force_installed"
+      },
+      "ctrl-shift-c-copy@jeffersonscher.com": {
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ctrl-shift-c-should-copy/latest.xpi",
+        "installation_mode": "force_installed"
       }
     },
     "Bookmarks": [

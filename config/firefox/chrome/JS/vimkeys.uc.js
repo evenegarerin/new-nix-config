@@ -31,6 +31,7 @@
   const MODE_STYLES = {
     insert: { text: "#1d2a07", border: "#6f941f", top: "#c8ea72", bottom: "#9acd32" },
     visual: { text: "#35173a", border: "#a05ea8", top: "#efc4ef", bottom: "#dda0dd" },
+    caret: { text: "#0b2a3d", border: "#3a85b8", top: "#bfe3fa", bottom: "#87c3ec" },
   };
 
   let badge = null;

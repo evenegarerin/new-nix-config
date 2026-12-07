@@ -80,6 +80,7 @@ export class KeyHandler {
   #hints = null;
   #help = null;
   #visual = null;
+  #caret = null;
   #mode = null;
   #scroller = new Scroller();
 
@@ -105,6 +106,8 @@ export class KeyHandler {
       mode = "hints";
     } else if (this.#visual) {
       mode = "visual";
+    } else if (this.#caret) {
+      mode = "caret";
     } else if (doc?.hasFocus?.() && insertTarget(doc)) {
       mode = "insert";
     }
@@ -144,10 +147,22 @@ export class KeyHandler {
     return true;
   }
 
+  handleCaretKey(event) {
+    const caret = this.#caret;
+    if (!caret) return false;
+    if (!caret.alive) {
+      caret.exit();
+      return false;
+    }
+    caret.onKey(event);
+    return true;
+  }
+
   onKeyDown(event, ctx) {
     if (this.handleHelpKey(event)) return;
     if (this.handleHintKey(event)) return;
     if (this.handleVisualKey(event)) return;
+    if (this.handleCaretKey(event)) return;
     if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
 
     const isEscape = event.key === "Escape";
@@ -204,6 +219,7 @@ export class KeyHandler {
     this.exitHints();
     this.exitHelp();
     this.exitVisual();
+    this.exitCaret();
     this.#setMode(null);
   }
 
@@ -242,6 +258,19 @@ export class KeyHandler {
     this.#visual?.exit();
   }
 
+  exitCaret() {
+    this.#caret?.exit();
+  }
+
+  startCaret(doc) {
+    this.exitCaret();
+    this.#caret = startCaret(doc, () => {
+      this.#caret = null;
+      this.refreshMode();
+    }, () => this.startVisual(doc));
+    this.refreshMode();
+  }
+
   startVisual(doc) {
     this.exitVisual();
     this.#visual = startVisual(doc, () => {
@@ -272,6 +301,11 @@ export class KeyHandler {
       case "visualMode": {
         const doc = this.hintDocument(ctx);
         if (doc) this.startVisual(doc);
+        return undefined;
+      }
+      case "caretMode": {
+        const doc = this.hintDocument(ctx);
+        if (doc) this.startCaret(doc);
         return undefined;
       }
       case "showHelp": {
@@ -915,6 +949,86 @@ function startVisual(doc, onExit) {
       if (!movement) return;
       try {
         selection.modify("extend", movement[0], movement[1]);
+      } catch (err) {
+        console.error(LOG_PREFIX, err);
+      }
+    },
+  };
+}
+
+function showCursor(selection) {
+  selection.modify("extend", "forward", "character");
+  if (selection.isCollapsed) selection.modify("extend", "backward", "character");
+}
+
+function startCaret(doc, onExit, onVisual) {
+  const win = doc.defaultView;
+  const selection = win?.getSelection();
+  if (!selection) return null;
+
+  if (selection.rangeCount && !selection.isCollapsed) {
+    selection.collapseToStart();
+  } else {
+    const range = firstTextAnchor(doc);
+    if (!range) return null;
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+  try {
+    showCursor(selection);
+  } catch (err) {
+    console.error(LOG_PREFIX, err);
+  }
+
+  let done = false;
+
+  const onVisibility = () => {
+    if (doc.hidden) exit();
+  };
+
+  function exit() {
+    if (done) return;
+    done = true;
+    win.removeEventListener("pagehide", exit);
+    doc.removeEventListener("visibilitychange", onVisibility);
+    onExit();
+  }
+
+  win.addEventListener("pagehide", exit);
+  doc.addEventListener("visibilitychange", onVisibility);
+
+  return {
+    get alive() {
+      return !done;
+    },
+    exit,
+    onKey(event) {
+      if (VISUAL_IGNORED_KEYS.has(event.key)) return;
+      if (event.ctrlKey || event.altKey || event.metaKey) {
+        collapseSelection(selection);
+        exit();
+        return;
+      }
+      consume(event);
+
+      const key = event.key;
+      if (key === "Escape" || key === "c") {
+        collapseSelection(selection);
+        exit();
+        return;
+      }
+      if (key === "v") {
+        exit();
+        onVisual();
+        return;
+      }
+
+      const movement = VISUAL_MOVEMENTS[key];
+      if (!movement) return;
+      try {
+        selection.collapseToStart();
+        selection.modify("move", movement[0], movement[1]);
+        showCursor(selection);
       } catch (err) {
         console.error(LOG_PREFIX, err);
       }
