@@ -24,6 +24,7 @@
     ./configuration/features/herdr.nix
     ./configuration/features/hyprland.nix
     ./configuration/features/imv.nix
+    ./configuration/features/keepassxc.nix
     ./configuration/features/keyd.nix
     ./configuration/features/lazygit.nix
     ./configuration/features/kitty.nix

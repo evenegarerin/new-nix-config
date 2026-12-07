@@ -27,6 +27,10 @@
       "ctrl-shift-c-copy@jeffersonscher.com": {
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ctrl-shift-c-should-copy/latest.xpi",
         "installation_mode": "force_installed"
+      },
+      "keepassxc-browser@keepassxc.org": {
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser/latest.xpi",
+        "installation_mode": "force_installed"
       }
     },
     "Bookmarks": [
