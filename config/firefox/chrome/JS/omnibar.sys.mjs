@@ -9,6 +9,7 @@ const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
   ProvidersManager: "moz-src:///browser/components/urlbar/UrlbarProvidersManager.sys.mjs",
+  SessionStore: "resource:///modules/sessionstore/SessionStore.sys.mjs",
   UrlbarQueryContext: "chrome://browser/content/urlbar/UrlbarQueryContext.mjs",
   UrlbarShared: "chrome://browser/content/urlbar/UrlbarShared.mjs",
   UrlbarUtils: "moz-src:///browser/components/urlbar/UrlbarUtils.sys.mjs",
@@ -581,15 +582,32 @@ export class Omnibar {
 
   #switchToTab(result) {
     const userContextId = result.payload.userContext?.id;
-    const switched = this.win.switchToTabHavingURI(
-      Services.io.newURI(result.payload.url),
-      true,
-      {},
-      lazy.UrlbarShared.isNonPrivateUserContextId(userContextId) ? userContextId ?? null : null
-    );
-    if (!switched) {
-      console.warn(LOG_PREFIX, "no open tab for", result.payload.url);
+    const contextId = lazy.UrlbarShared.isNonPrivateUserContextId(userContextId)
+      ? userContextId ?? null
+      : null;
+    const uri = Services.io.newURI(result.payload.url);
+    if (this.win.switchToTabHavingURI(uri, false, {}, contextId)) return;
+
+    const tab = this.#findUnloadedTab(uri.displaySpec, contextId);
+    if (tab) {
+      this.win.gBrowser.selectedTab = tab;
+      return;
     }
+    console.warn(LOG_PREFIX, "no open tab for", result.payload.url);
+  }
+
+  #findUnloadedTab(spec, contextId) {
+    for (const tab of this.win.gBrowser.tabs) {
+      if (contextId != null && Number(contextId) !== Number(tab.getAttribute("usercontextid") || 0)) {
+        continue;
+      }
+      try {
+        const state = JSON.parse(lazy.SessionStore.getTabState(tab));
+        const url = state.entries?.[(state.index ?? state.entries.length) - 1]?.url;
+        if (url && Services.io.newURI(url).displaySpec === spec) return tab;
+      } catch {}
+    }
+    return null;
   }
 }
 
