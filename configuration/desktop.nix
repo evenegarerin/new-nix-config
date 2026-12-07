@@ -79,6 +79,12 @@ in
     ];
   };
 
+  environment.sessionVariables = {
+    GTK_USE_PORTAL = "1";
+    GDK_DEBUG = "portals";
+    QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
+  };
+
   systemd.user.services.xdg-desktop-portal-termfilechooser.serviceConfig.ExecStart = [
     ""
     "${pkgs.xdg-desktop-portal-termfilechooser}/libexec/xdg-desktop-portal-termfilechooser -c ${filechooserConfig}"
