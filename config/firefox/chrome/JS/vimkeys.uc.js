@@ -107,7 +107,10 @@
     newTab: () => openNewTab(),
     closeTab: (browser) => closeTab(tabFor(browser)),
     restoreTab: () => restoreTab(),
-    splitView: () => BrowserCommands.addTabSplitView(),
+    splitView: () =>
+      gBrowser.selectedTab?.splitview
+        ? BrowserCommands.separateTabSplitView()
+        : BrowserCommands.addTabSplitView(),
     goBack: (browser) => browser.canGoBack && browser.goBack(),
     goForward: (browser) => browser.canGoForward && browser.goForward(),
     nextTab: () => cycleTabs(1),

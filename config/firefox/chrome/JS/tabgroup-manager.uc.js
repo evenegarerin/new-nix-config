@@ -32,7 +32,9 @@
   let ready = false;
   let clearPending = false;
   let restoring = false;
+  let creating = false;
   const strays = new Set();
+  const failed = new Set();
 
   function groupsLabelled(label) {
     return gBrowser.tabGroups.filter(
@@ -51,14 +53,28 @@
   }
 
   function createGroup({ label, color, url }) {
-    const tab = gBrowser.addTrustedTab(url, { skipAnimation: true });
-    strays.delete(tab);
-    const group = gBrowser.addTabGroup([tab], { label, color });
-    if (!group) {
-      gBrowser.removeTab(tab, { animate: false });
+    let tab = null;
+    creating = true;
+    try {
+      tab = gBrowser.addTrustedTab(url, { skipAnimation: true });
+      strays.delete(tab);
+      const group = gBrowser.addTabGroup([tab], { label, color });
+      if (group) return group;
       console.warn(LOG_PREFIX, "could not create the group", label);
+    } catch (err) {
+      console.error(LOG_PREFIX, "could not create the group", label, err);
+    } finally {
+      creating = false;
     }
-    return group;
+    failed.add(label);
+    if (tab?.isConnected && !tab.closing) {
+      try {
+        gBrowser.removeTab(tab, { animate: false });
+      } catch (err) {
+        console.error(LOG_PREFIX, err);
+      }
+    }
+    return null;
   }
 
   function moveToEnd(group) {
@@ -105,6 +121,7 @@
     const label = tab.group?.label === KEEP_LABEL ? INBOX_LABEL : KEEP_LABEL;
     const target = groupsLabelled(label)[0];
     if (!target) {
+      failed.delete(label);
       schedule();
       return;
     }
@@ -139,7 +156,13 @@
     for (const spec of GROUPS) {
       try {
         const existing = groupsLabelled(spec.label);
-        const group = existing.length ? mergeInto(existing) : createGroup(spec);
+        let group = null;
+        if (existing.length) {
+          failed.delete(spec.label);
+          group = mergeInto(existing);
+        } else if (!failed.has(spec.label)) {
+          group = createGroup(spec);
+        }
         if (group) found.set(spec.label, group);
       } catch (err) {
         console.error(LOG_PREFIX, err);
@@ -213,7 +236,8 @@
 
   gBrowser.tabContainer.addEventListener("TabOpen", (event) => {
     const tab = event.target;
-    if (!ready || restoring || tab.pinned) return;
+    if (creating || !ready || restoring || tab.pinned) return;
+    failed.clear();
     strays.add(tab);
     schedule();
   });
@@ -230,6 +254,7 @@
 
   const restoredObserver = {
     observe() {
+      failed.clear();
       clearPending = true;
       schedule();
     },
