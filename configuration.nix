@@ -16,6 +16,7 @@
     ./configuration/users.nix
     ./configuration/virtualisation.nix
     ./configuration/features/bluetui.nix
+    ./configuration/features/btop.nix
     ./configuration/features/claude.nix
     ./configuration/features/espanso.nix
     ./configuration/features/firefox.nix
