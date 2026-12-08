@@ -35,7 +35,9 @@ in
       wantedBy = [ "graphical-session.target" ];
       partOf = [ "graphical-session.target" ];
       after = [ "graphical-session.target" ];
+      restartIfChanged = false;
       path = [
+        pkgs.bash
         config.programs.hyprland.package
         pkgs-unstable.quickshell
         pkgs.jq
