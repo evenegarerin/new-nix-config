@@ -76,9 +76,14 @@ Scope {
         edge: Section.Edge.Center
         y: bar.sectionY
         anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: specialIndicator.visible ? (specialIndicator.implicitWidth + specialIndicator.leftPadding + Theme.centerGap) / 2 : 0
 
         Workspaces {
           screen: bar.modelData
+        }
+
+        SpecialIndicator {
+          id: specialIndicator
         }
       }
 
