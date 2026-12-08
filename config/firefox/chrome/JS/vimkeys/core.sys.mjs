@@ -10,6 +10,7 @@ export const SETTINGS = {
   pageOverlapPercent: 0.1,
   pageOverlapPx: 40,
   smoothScroll: true,
+  pointerHints: true,
 };
 
 const HTML_NS = "http://www.w3.org/1999/xhtml";
@@ -511,6 +512,26 @@ function visibleRect(el) {
   return null;
 }
 
+function hasPointerCursor(el) {
+  return windowOf(el).getComputedStyle(el).cursor === "pointer";
+}
+
+function isPointerTarget(el) {
+  if (!SETTINGS.pointerHints || el.namespaceURI !== HTML_NS) return false;
+  if (el.localName === "html" || el.localName === "body") return false;
+  const win = windowOf(el);
+  const r = el.getBoundingClientRect();
+  if (r.width < 3 || r.height < 3) return false;
+  if (r.bottom <= 0 || r.right <= 0 || r.top >= win.innerHeight || r.left >= win.innerWidth) return false;
+  if (!hasPointerCursor(el)) return false;
+  const parent = composedParent(el);
+  if (parent && hasPointerCursor(parent)) return false;
+  for (let p = parent; p; p = composedParent(p)) {
+    if (p.matches(CLICKABLE)) return false;
+  }
+  return !el.querySelector(CLICKABLE);
+}
+
 function frameDocument(el) {
   try {
     return el.contentDocument ?? null;
@@ -530,7 +551,9 @@ function collectTargets(doc, offsetX, offsetY, out, seen, linksOnly, recurse) {
       }
       continue;
     }
-    if (el.disabled || !el.matches(CLICKABLE)) continue;
+    if (el.disabled) continue;
+    const native = el.matches(CLICKABLE);
+    if (!native && (linksOnly || !isPointerTarget(el))) continue;
     if (linksOnly && !linkHrefOf(el)) continue;
     const rect = visibleRect(el);
     if (!rect) continue;
@@ -539,7 +562,7 @@ function collectTargets(doc, offsetX, offsetY, out, seen, linksOnly, recurse) {
     const key = `${Math.round(x)},${Math.round(y)},${Math.round(rect.width)},${Math.round(rect.height)}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ el, x, y });
+    out.push({ el, x, y, native });
   }
 }
 
@@ -565,7 +588,28 @@ function linkHrefOf(el) {
   return el.href || null;
 }
 
-function activate(el, action) {
+function pointerClick(el) {
+  const win = windowOf(el);
+  const r = el.getBoundingClientRect();
+  const init = {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+    view: win,
+    button: 0,
+    clientX: r.left + r.width / 2,
+    clientY: r.top + r.height / 2,
+  };
+  const pointer = { pointerId: 1, pointerType: "mouse", isPrimary: true };
+  el.dispatchEvent(new win.PointerEvent("pointerdown", { ...init, ...pointer, buttons: 1 }));
+  el.dispatchEvent(new win.MouseEvent("mousedown", { ...init, buttons: 1 }));
+  el.focus?.({ preventScroll: true });
+  el.dispatchEvent(new win.PointerEvent("pointerup", { ...init, ...pointer, buttons: 0 }));
+  el.dispatchEvent(new win.MouseEvent("mouseup", { ...init, buttons: 0 }));
+  el.click();
+}
+
+function activate(el, action, native = true) {
   if (action === "copy") {
     copyText(linkHrefOf(el));
     return;
@@ -579,6 +623,10 @@ function activate(el, action) {
       ctrlKey: true,
       shiftKey: Services.prefs.getBoolPref("browser.tabs.loadInBackground", true),
     }));
+    return;
+  }
+  if (!native) {
+    pointerClick(el);
     return;
   }
   if (el.localName === "select") {
@@ -639,7 +687,7 @@ export function showHints(doc, targets, labels, action, onExit) {
   const container = mountOverlay(doc);
   const shadow = container.attachShadow({ mode: "closed" });
 
-  const items = targets.map(({ el, x, y }, i) => {
+  const items = targets.map(({ el, x, y, native }, i) => {
     const node = doc.createElementNS(HTML_NS, "span");
     node.style.cssText = HINT_CSS +
       `left:${Math.max(0, Math.min(x, win.innerWidth - 20))}px;` +
@@ -649,7 +697,7 @@ export function showHints(doc, targets, labels, action, onExit) {
     const restNode = doc.createTextNode(labels[i].toUpperCase());
     node.append(typedNode, restNode);
     shadow.append(node);
-    return { el, label: labels[i], node, typedNode, restNode };
+    return { el, native, label: labels[i], node, typedNode, restNode };
   });
 
   let done = false;
@@ -693,7 +741,7 @@ export function showHints(doc, targets, labels, action, onExit) {
     activate(label) {
       const item = items.find((candidate) => candidate.label === label);
       exit();
-      if (item) activate(item.el, action);
+      if (item) activate(item.el, action, item.native);
     },
   };
 }
