@@ -27,6 +27,7 @@
     ./features/keyd.nix
     ./features/lazygit.nix
     ./features/kitty.nix
+    ./features/latex.nix
     ./features/neovim.nix
     ./features/pcmanfm.nix
     ./features/quickshell.nix
@@ -159,25 +160,6 @@
     unzip
     # lazydocker
     pandoc
-    (texliveSmall.withPackages (
-      ps: with ps; [
-        latexmk # vimtex's compiler backend
-        tcolorbox # head.tex:23 -- block quote boxes
-        newverbs # head.tex:1
-        enumitem # head.tex:60 -- 9-deep list nesting
-        framed # pandoc's Shaded environment, pulled in by --highlight-style
-        # tcolorbox is loaded as [most], which drags in most of its libraries
-        pgf
-        environ
-        tikzfill
-        pdfcol
-        listings
-        listingsutf8
-        xurl # optional in pandoc's xelatex template
-        selnolig # optional in pandoc's xelatex template
-        latexindent
-      ]
-    ))
     posting
     udiskie
     nvd
