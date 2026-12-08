@@ -27,7 +27,7 @@ end
 
 hl.bind("switch:on:Lid Switch", function()
   if #(hl.get_monitors()) <= 1 then
-    hl.exec_cmd("hyprlock --immediate-render")
+    hl.exec_cmd("keepassxc --lock; hyprlock --immediate-render")
 
     return
   end
