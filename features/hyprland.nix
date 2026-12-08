@@ -1,7 +1,7 @@
 { pkgs, pkgs-unstable, ... }:
 
 {
-  imports = [ ../../selfBuild/hyprland-session-restore.nix ];
+  imports = [ ../selfBuild/hyprland-session-restore.nix ];
 
   programs.hyprland = {
     enable = true;

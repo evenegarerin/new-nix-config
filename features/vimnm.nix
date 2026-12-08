@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  environment.systemPackages = [ (pkgs.callPackage ../../selfBuild/vimnm.nix { }) ];
+  environment.systemPackages = [ (pkgs.callPackage ../selfBuild/vimnm.nix { }) ];
 
   my.tuiApps.vimnm = {
     desktopName = "Vimnm";

@@ -9,11 +9,11 @@ Für jedes Kapitel gibt es ein Beispiel wie es aus dem Terminal gemacht werden k
 
 
 > die konfiguration hat nur noch zwei dinge fest verdrahtet, die am besten vor der installation angepasst werden:
-> - benutzer `castle` — `my.user` in `configuration/users.nix`, siehe [benutzernamen ändern](#benutzernamen-ändern)
-> - hostname `thinkpad` — `networking.hostName` in `configuration/networking.nix`
+> - benutzer `castle` — `my.user` in `system/users.nix`, siehe [benutzernamen ändern](#benutzernamen-ändern)
+> - hostname `thinkpad` — `networking.hostName` in `system/networking.nix`
 >
 > der benutzername steht an genau dieser einen stelle. das konto selbst, der home-manager-zweig,
-> der greetd-login (`configuration/desktop.nix`) und mpd (`configuration/audio.nix`) leiten ihn von dort ab.
+> der greetd-login (`system/desktop.nix`) und mpd (`system/audio.nix`) leiten ihn von dort ab.
 >
 > der pfad zur config steht nirgends mehr absolut drin, home-manager setzt ihn aus dem home-verzeichnis des benutzers zusammen (`home/configLinks.nix`).
 > in `./home` muss beim umbenennen also nichts angefasst werden.
@@ -124,7 +124,7 @@ Fehlt die luks-zeile, dann ist das ein Problem, in dem Fall ein trusted adult um
 * In das Configurations Verzeichniss gehen `cd nix-config`.
 * Erste Installation `nixos-install --flake .#default --impure --root /mnt --no-root-password`
 * Die config in das Home Verzeichnis kopieren `cp -r ../nix-config /mnt/home/castle/nix-config`, `castle` durch den wert aus `my.user` ersetzen falls er geändert wurde.
-* Die kopie dem benutzer geben `chown -R 1000:100 /mnt/home/castle/nix-config`, sonst gehört sie root und die configs lassen sich später nicht ohne sudo bearbeiten. uid 1000 ist in `configuration/users.nix` fest vergeben, die gilt also auch bei anderem benutzernamen.
+* Die kopie dem benutzer geben `chown -R 1000:100 /mnt/home/castle/nix-config`, sonst gehört sie root und die configs lassen sich später nicht ohne sudo bearbeiten. uid 1000 ist in `system/users.nix` fest vergeben, die gilt also auch bei anderem benutzernamen.
 
 ### 9. Erster Start
 
@@ -134,7 +134,7 @@ Fehlt die luks-zeile, dann ist das ein Problem, in dem Fall ein trusted adult um
 
 ### benutzernamen ändern
 
-der benutzername steht an genau einer stelle, `my.user` in `configuration/users.nix`.
+der benutzername steht an genau einer stelle, `my.user` in `system/users.nix`.
 alles andere leitet sich davon ab: das konto, der home-manager-zweig, der greetd-login
 und mpd samt musikverzeichnis.
 
