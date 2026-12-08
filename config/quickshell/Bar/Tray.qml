@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
+import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 
@@ -38,6 +39,29 @@ RowLayout {
         source: trayIcon
         saturation: -1.0
         brightness: Theme.trayBrightness
+      }
+
+      MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+        cursorShape: Qt.PointingHandCursor
+
+        function showMenu(mouse) {
+          const win = QsWindow.window;
+          const p = mapToItem(win.contentItem, mouse.x, mouse.y);
+          modelData.display(win, p.x, p.y);
+        }
+
+        onClicked: mouse => {
+          if (mouse.button === Qt.MiddleButton)
+            modelData.secondaryActivate();
+          else if (mouse.button === Qt.RightButton || modelData.onlyMenu)
+            showMenu(mouse);
+          else
+            modelData.activate();
+        }
+
+        onWheel: wheel => modelData.scroll(wheel.angleDelta.y / 120, false)
       }
     }
   }
