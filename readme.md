@@ -3,18 +3,23 @@
 ### structure
 **configuration.nix**
 the uasual entry point to a nixos configuration
-it does not define much itself anymore, it imports everything in ./configuration and keeps the handful of options that belong to no topic, nix itself (flakes, garbage collection, store optimise) and the stateVersion
+it does not define much itself anymore, it imports everything in ./system and ./features and keeps the system packages and the handful of options that belong to no topic, nix itself (flakes, garbage collection, store optimise) and the stateVersion
 
-**configuration**
-the actual system definition, split into one file per topic e.g. audio.nix, desktop.nix, packages.nix, users.nix
+**system**
+the base system definition, split into one file per topic e.g. audio.nix, desktop.nix, users.nix
 everything in here gets imported by configuration.nix, a new file also needs a new line in that import list
 users.nix is also the place where home-manager gets wired in and pointed at home.nix
+
+**features**
+one file per program, each one installs it and links its config
+config-links.nix and desktop-files.nix provide the options the feature files use for that
+everything in here gets imported by configuration.nix as well
 
 **hardware-configuration.nix**
 contains computer specific information
 can be generated via `nixos-generate-config`
 located at /etc/nixos/hardware-configuration.nix
-configuration/hardware.nix loads it directy from that path, that absolute path outside the repository is the reason every rebuild needs --impure
+system/hardware.nix loads it directy from that path, that absolute path outside the repository is the reason every rebuild needs --impure
 
 **flake.nix**
 we use flakes (read into it if you feel like it otherwise dont borther with it and just accept that we do)
@@ -39,12 +44,12 @@ configLinks.nix is the important one, it does the main thing i use home-manager 
 
 **selfBuild**
 nix packages that i build myself, because they are not in nixpkgs or need a change
-configuration/packages.nix pulls them in via callPackage
+the feature files pull them in via callPackage
 
 **config**
 this directory contains the configurations for all my configured programs
 the structure is ./config/[program name]/[everything you want]
-they mostly get linked by home-manager places inside the user home directory, some of them are instead read by the system side, e.g. ./config/firefox/policies.json which configuration/firefox.nix reads
+they mostly get linked by home-manager places inside the user home directory, some of them are instead read by the system side, e.g. ./config/firefox/policies.json which features/firefox.nix reads
 configs that are linked via home-manager reflect their change imidiatly in the linked location, configs read by the system side need a rebuild
 
 **skel**
@@ -113,5 +118,3 @@ bug in the current hyprland version; wait for fix
 use the last characters (seperator chracter of the statuscolumn) color to convey gitsigns information
 
 rmpc config
-
-zsh vi mode configuration.
