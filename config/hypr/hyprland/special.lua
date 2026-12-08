@@ -29,6 +29,7 @@ local utility_apps = {
   { exec = "bluetui", class = [[^bluetui$]], size = { "monitor_h * 0.5", "monitor_h * 0.6" } },
   { exec = "typtea", class = [[^typtea$]], size = { "monitor_h * 0.8", "monitor_h * 0.6" } },
   { exec = "btop", class = [[^btop$]], size = { "monitor_h * 0.8", "monitor_h * 0.6" } },
+  { exec = "-", class = [[^org.keepassxc.KeePassXC$]], size = "100% 100%" },
 }
 
 local function to_lua_pattern(re)
@@ -38,7 +39,7 @@ end
 function M.matches_utility_app(str)
   for _, app in ipairs(utility_apps) do
     if str:match(to_lua_pattern(app.class)) then
-      return app -- or return true
+      return app
     end
   end
   return nil
@@ -109,14 +110,16 @@ hl.on("window.close", function(w)
   if not w or not w.workspace or w.workspace.name ~= "special:" .. special_ws then
     return
   end
-  local sws = hl.get_active_special_workspace()
-  if not sws or sws.name ~= "special:" .. special_ws then
+  local monitor = w.monitor
+  if not monitor then
     return
   end
-  if sws.windows <= 1 then
-    return
-  end
-  hl.dispatch(hl.dsp.workspace.toggle_special(special_ws))
+  hl.timer(function()
+    local sws = monitor.active_special_workspace
+    if sws and sws.name == "special:" .. special_ws then
+      hl.dispatch(hl.dsp.workspace.toggle_special(special_ws))
+    end
+  end, { timeout = 1, type = "oneshot" })
 end)
 
 return M
