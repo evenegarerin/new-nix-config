@@ -12,7 +12,7 @@ BarText {
   color: Theme.network
   text: {
     if (ethernet)
-      return " ";
+      return "  wired";
     if (wifiNetwork)
       return "  " + wifiNetwork.name;
     if (wifi)

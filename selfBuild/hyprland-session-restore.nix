@@ -49,28 +49,6 @@ in
       };
     };
 
-    systemd.user.services.hyprland-session-restore-apply = {
-      description = "Apply saved Hyprland session";
-      path = [
-        config.programs.hyprland.package
-        pkgs.jq
-      ];
-      serviceConfig = {
-        Type = "oneshot";
-        StateDirectory = "hyprland-session-restore";
-        ExecStart = "${pkgs.bash}/bin/bash ${scripts}/restore.sh";
-      };
-    };
-
-    systemd.user.services.hyprland-session-restore-skip = {
-      description = "Skip Hyprland session restore";
-      path = [ config.programs.hyprland.package ];
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${pkgs.bash}/bin/bash ${scripts}/skip.sh";
-      };
-    };
-
     systemd.user.services.hyprland-session-restore-timer = {
       description = "Periodic Hyprland session task";
       partOf = [ "graphical-session.target" ];

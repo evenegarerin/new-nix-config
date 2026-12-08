@@ -12,7 +12,7 @@ BarText {
     if (!audio)
       return "";
     if (audio.muted)
-      return "  ";
+      return "  muted";
     return "  " + Theme.pad(Math.round(audio.volume * 100), 2) + "%";
   }
 
