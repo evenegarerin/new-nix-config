@@ -11,4 +11,6 @@
       "Monitor"
     ];
   };
+
+  my.links.".config/btop/btop.conf" = "btop/btop.conf";
 }
