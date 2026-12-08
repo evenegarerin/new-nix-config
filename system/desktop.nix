@@ -45,9 +45,13 @@ in
   services.greetd = {
     enable = true;
     settings = {
-      default_session = {
+      initial_session = {
         command = "uwsm start -e -D Hyprland -- hyprland.desktop -- --locked-cmd hyprlock";
         user = config.my.user;
+      };
+      default_session = {
+        command = "${lib.getExe pkgs.tuigreet} --time --remember --cmd 'uwsm start -e -D Hyprland -- hyprland.desktop'";
+        user = "greeter";
       };
     };
   };
