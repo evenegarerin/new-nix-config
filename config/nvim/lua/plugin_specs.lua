@@ -205,11 +205,11 @@ local plugin_specs = {
       require("config.bqf")
     end,
   },
-  -- Peek definitions/references in a float: <leader>gd / gr / gi
+  -- Peek definitions/references in a float: <leader>ld / lu / li
   {
     "dnlhc/glance.nvim",
     cmd = "Glance",
-    keys = { "<leader>gd", "<leader>gr", "<leader>gi" },
+    keys = { "<leader>ld", "<leader>lu", "<leader>li" },
     config = function()
       require("config.glance")
     end,

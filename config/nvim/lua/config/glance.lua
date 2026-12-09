@@ -7,6 +7,6 @@ glance.setup {
   },
 }
 
-vim.keymap.set("n", "<leader>gd", "<cmd>Glance definitions<cr>", { desc = "Glance: definitions" })
-vim.keymap.set("n", "<leader>gr", "<cmd>Glance references<cr>", { desc = "Glance: references" })
-vim.keymap.set("n", "<leader>gi", "<cmd>Glance implementations<cr>", { desc = "Glance: implementations" })
+vim.keymap.set("n", "<leader>ld", "<cmd>Glance definitions<cr>", { desc = "Glance: definitions" })
+vim.keymap.set("n", "<leader>lu", "<cmd>Glance references<cr>", { desc = "Glance: references (uses)" })
+vim.keymap.set("n", "<leader>li", "<cmd>Glance implementations<cr>", { desc = "Glance: implementations" })

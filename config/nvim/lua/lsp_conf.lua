@@ -54,8 +54,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       }
     end, { desc = "go to definition" })
 
-    map("n", "<leader>ld", vim.lsp.buf.definition, { desc = "go to definition" })
-
     map("n", "K", function()
       vim.lsp.buf.hover {
         border = "single",

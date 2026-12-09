@@ -13,7 +13,7 @@ end, {
   desc = "Git: get permlink",
 })
 
-keymap.set("n", "<leader>gbr", function()
+keymap.set("n", "<leader>go", function()
   gitlinker.get_repo_url {
     action_callback = gitlinker.actions.open_in_browser,
   }
