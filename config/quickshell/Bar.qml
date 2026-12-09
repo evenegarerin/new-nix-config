@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 import QtQuick
 import qs.Bar
 
@@ -42,6 +43,7 @@ Scope {
 
       screen: modelData
       visible: barState.shown
+      WlrLayershell.namespace: "bar"
 
       anchors {
         top: true

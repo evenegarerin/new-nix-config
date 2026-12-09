@@ -55,6 +55,13 @@ hl.animation({ leaf = "windows", enabled = true, speed = 6, bezier = "default" }
 hl.animation({ leaf = "fade", enabled = true, speed = 6, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "default" })
 hl.animation({ leaf = "specialWorkspace", enabled = false })
+hl.animation({ leaf = "layers", enabled = true, speed = 6, bezier = "default" })
+hl.animation({ leaf = "fadeLayers", enabled = false })
+
+hl.layer_rule({
+  match = { namespace = "bar" },
+  animation = "slide top",
+})
 
 -- hyprpaper re-creates its layer surfaces whenever the output set changes (e.g.
 -- the panel being disabled on lid close). Without this the wallpaper on the
