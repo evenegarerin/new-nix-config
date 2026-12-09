@@ -93,3 +93,7 @@ require("blink.cmp").setup {
   --   },
   -- },
 }
+
+require("blink.cmp.sources.snippets.default.builtin").lazy.TM_SELECTED_TEXT = function()
+  return ""
+end
