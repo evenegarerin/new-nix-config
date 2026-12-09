@@ -1,5 +1,29 @@
-{ pkgs, pkgs-unstable, ... }:
+{
+  lib,
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
 
+let
+  hyprlockWrapper = lib.hiPrio (
+    pkgs.writeShellScriptBin "hyprlock" ''
+      set_locked_hint() {
+        ${pkgs.systemd}/bin/busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto \
+          org.freedesktop.login1.Session SetLockedHint b "$1" || true
+      }
+
+      ${pkgs.hyprlock}/bin/hyprlock "$@" &
+      pid=$!
+      set_locked_hint true
+      ${pkgs.systemd}/bin/loginctl lock-session
+      wait "$pid"
+      status=$?
+      set_locked_hint false
+      exit "$status"
+    ''
+  );
+in
 {
   imports = [ ../selfBuild/hyprland-session-restore.nix ];
 
@@ -19,6 +43,7 @@
       hyprlock
       hypridle
     ])
+    ++ [ hyprlockWrapper ]
     ++ (with pkgs-unstable; [
       hyprshot
       hyprmod

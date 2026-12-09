@@ -14,7 +14,7 @@ hl.bind(mainMod .. " + Q", function()
   hl.dispatch(hl.dsp.window.close())
 end, { description = "Close active window" })
 
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session; hyprlock --grace 3"), { description = "Activate lockscreen" })
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock --grace 3"), { description = "Activate lockscreen" })
 
 local show_binds = hl.dsp.exec_cmd([[
 hyprctl binds -j |
