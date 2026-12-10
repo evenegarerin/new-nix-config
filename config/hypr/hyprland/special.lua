@@ -97,6 +97,10 @@ hl.on("window.open_early", function(w)
     return
   end
   if M.matches_utility_app(w.class) then
+    local sws = hl.get_active_special_workspace()
+    if not (sws and sws.name == "special:" .. special_ws) then
+      hl.dispatch(hl.dsp.workspace.toggle_special(special_ws))
+    end
     return
   end
 
