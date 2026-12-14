@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name           tabgroup-manager
-// @description    Keeps the "const" and "let" tab groups alive, "let" last and holding every new tab
+// @description    Keeps the "const" tab group alive and creates "let" on demand, last and holding every new tab
 // @include        main
 // ==/UserScript==
 
@@ -13,7 +13,7 @@
   const LOG_PREFIX = "[tabgroup-manager]";
   const GROUPS = [
     { label: "const", color: "blue", url: "about:support" },
-    { label: "let", color: "red", url: "about:about" },
+    { label: "let", color: "red" },
   ];
   const LAST_LABEL = "let";
   const INBOX_LABEL = "let";
@@ -77,6 +77,30 @@
     return null;
   }
 
+  function specFor(label) {
+    return GROUPS.find((spec) => spec.label === label);
+  }
+
+  function groupFromTab(tab, { label, color }) {
+    try {
+      const group = gBrowser.addTabGroup([tab], { label, color });
+      if (group) return group;
+      console.warn(LOG_PREFIX, "could not create the group", label);
+    } catch (err) {
+      console.error(LOG_PREFIX, "could not create the group", label, err);
+    }
+    return null;
+  }
+
+  function groupFromStray(spec) {
+    for (const tab of strays) {
+      strays.delete(tab);
+      if (!tab.isConnected || tab.closing || tab.pinned) continue;
+      return groupFromTab(tab, spec);
+    }
+    return null;
+  }
+
   function moveToEnd(group) {
     const groups = gBrowser.tabGroups;
     const last = groups[groups.length - 1];
@@ -121,7 +145,10 @@
     const label = tab.group?.label === KEEP_LABEL ? INBOX_LABEL : KEEP_LABEL;
     const target = groupsLabelled(label)[0];
     if (!target) {
-      failed.delete(label);
+      strays.delete(tab);
+      const spec = specFor(label);
+      if (spec.url) failed.delete(label);
+      else groupFromTab(tab, spec);
       schedule();
       return;
     }
@@ -160,6 +187,8 @@
         if (existing.length) {
           failed.delete(spec.label);
           group = mergeInto(existing);
+        } else if (!spec.url) {
+          group = groupFromStray(spec);
         } else if (!failed.has(spec.label)) {
           group = createGroup(spec);
         }
