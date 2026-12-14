@@ -217,10 +217,10 @@
   function schedule() {
     if (scheduled) return;
     scheduled = true;
-    Services.tm.dispatchToMainThread(() => {
+    setTimeout(() => {
       scheduled = false;
       ensure();
-    });
+    }, 0);
   }
 
   function groupItems() {
