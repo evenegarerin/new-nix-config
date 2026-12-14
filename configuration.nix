@@ -28,6 +28,7 @@
     ./features/lazygit.nix
     ./features/kitty.nix
     ./features/latex.nix
+    ./features/neomutt.nix
     ./features/neovim.nix
     ./features/pcmanfm.nix
     ./features/quickshell.nix

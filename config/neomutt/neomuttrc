@@ -1,0 +1,30 @@
+source "~/.config/neomutt/account.sh|"
+
+set folder = "imaps://mail2.hs-flensburg.de:993"
+set spool_file = "+INBOX"
+set record = "+Sent"
+set postponed = "+Drafts"
+set trash = "+Trash"
+set imap_check_subscribed = yes
+set smtp_url = "smtps://mail2.hs-flensburg.de:465"
+set ssl_force_tls = yes
+set header_cache = "~/.cache/neomutt/headers"
+set message_cache_dir = "~/.cache/neomutt/bodies"
+
+set editor = "nvim"
+set mail_check = 60
+set sort = threads
+set sort_aux = reverse-last-date-received
+set pager_index_lines = 10
+set pager_stop = yes
+set mime_forward = yes
+set fast_reply = yes
+set include = yes
+
+bind index,pager g noop
+bind index gg first-entry
+bind index G last-entry
+bind pager gg top
+bind pager G bottom
+bind index,pager \Cd half-down
+bind index,pager \Cu half-up
