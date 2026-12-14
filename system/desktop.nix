@@ -10,21 +10,25 @@ let
   filechooserTerminal = "${lib.getExe pkgs.kitty} --class superfile";
 
   filechooserWrapper = pkgs.writeShellScript "termfilechooser-wrapper" ''
-    multiple="$1"
     directory="$2"
     path="$4"
     out="$5"
 
+    superfile=${lib.getExe pkgs-unstable.superfile}
+
     if [ "$directory" = "1" ]; then
-      ${filechooserTerminal} ${lib.getExe pkgs.yazi} --chooser-file="$out" --cwd-file="$out.1" "$path"
-      if [ ! -s "$out" ] && [ -s "$out.1" ]; then
-        cat "$out.1" > "$out"
+      lastdir="$($superfile path-list --lastdir-file)"
+      config="$(mktemp --suffix=.toml)"
+      sed 's/^cd_on_quit *=.*/cd_on_quit = true/' "''${XDG_CONFIG_HOME:-$HOME/.config}/superfile/config.toml" > "$config"
+      rm -f "$lastdir"
+      ${filechooserTerminal} $superfile -c "$config" "$path"
+      if [ -s "$lastdir" ]; then
+        sed -e "s/^cd '//" -e "s/'$//" -e "s/'\\\\'''/'/g" "$lastdir" > "$out"
+        rm -f "$lastdir"
       fi
-      rm -f "$out.1"
-    elif [ "$multiple" = "1" ]; then
-      ${filechooserTerminal} ${lib.getExe pkgs.yazi} --chooser-file="$out" "$path"
+      rm -f "$config"
     else
-      ${filechooserTerminal} ${lib.getExe pkgs-unstable.superfile} --chooser-file="$out" "$path"
+      ${filechooserTerminal} $superfile --chooser-file="$out" "$path"
     fi
   '';
 
