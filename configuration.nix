@@ -165,6 +165,7 @@
     nvd
     glab
     onlyoffice-desktopeditors
+    nushell
   ];
 
   nix.settings.experimental-features = [
