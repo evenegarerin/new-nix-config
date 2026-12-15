@@ -30,6 +30,7 @@
     ./features/latex.nix
     ./features/neomutt.nix
     ./features/neovim.nix
+    ./features/nushell.nix
     ./features/pcmanfm.nix
     ./features/quickshell.nix
     ./features/qutebrowser.nix
@@ -166,7 +167,6 @@
     nvd
     glab
     onlyoffice-desktopeditors
-    nushell
   ];
 
   nix.settings.experimental-features = [
