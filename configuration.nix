@@ -12,11 +12,13 @@
     ./system/theming.nix
     ./system/users.nix
     ./system/virtualisation.nix
-    ./features/config-links.nix
-    ./features/desktop-files.nix
+    ./modules/config-links.nix
+    ./modules/desktop-files.nix
+    ./features/bluetooth.nix
     ./features/bluetui.nix
     ./features/btop.nix
     ./features/claude.nix
+    ./features/docker.nix
     ./features/espanso.nix
     ./features/firefox.nix
     ./features/gnupg.nix
@@ -25,15 +27,16 @@
     ./features/imv.nix
     ./features/keepassxc.nix
     ./features/keyd.nix
-    ./features/lazygit.nix
     ./features/kitty.nix
     ./features/latex.nix
+    ./features/lazygit.nix
+    ./features/mpd.nix
     ./features/neomutt.nix
     ./features/neovim.nix
     ./features/nushell.nix
     ./features/pcmanfm.nix
+    ./features/progeek.nix
     ./features/quickshell.nix
-    ./features/qutebrowser.nix
     ./features/rmpc.nix
     ./features/starship.nix
     ./features/superfile.nix
@@ -45,7 +48,6 @@
     ./features/vscodium.nix
     ./features/vtop.nix
     ./features/walker.nix
-    ./features/waybar.nix
     ./features/wiremix.nix
     ./features/yazi.nix
     ./features/zathura.nix
@@ -62,17 +64,12 @@
     mp3gain
     evtest
     pass
-    prettier
     resonance
-    blueman
-    ruff
     ripgrep
     fd
     mission-center
     # nwg-displays
     # nwg-look
-    devenv
-    playerctl
     wlrctl
     nemo
     xev
@@ -82,8 +79,6 @@
     devtoolbox
     jq
     pulseaudio
-    brightnessctl
-    bluez
     llmfit
     pnpm
     nodejs
@@ -97,23 +92,15 @@
         pynvim
       ]
     ))
-    nixfmt
     git
     fzf
-    networkmanagerapplet
-    elmPackages.elm-format
-    elmPackages.elm-language-server
     elmPackages.elm
     elmPackages.elm-review
     elm-land
     typescript
-    wl-clipboard
-    wl-clip-persist
     sqlite-utils
     localsend
     polkit
-    cmd-polkit
-    postman
     gnome-calculator
     # qalculate-gtk
     # wofi
@@ -127,45 +114,24 @@
     nftables
     # passt
     psmisc
-    openbao
     # steam
     kdePackages.filelight
     pinta
     blender
     # ddcutil
-    nixd
-    lua-language-server
-    stylua
-    shfmt
-    taplo
     qt6.qtdeclarative
-    typescript-language-server
-    vscode-langservers-extracted
-    bash-language-server
-    yaml-language-server
-    marksman
-    pyright
-    texlab
     ghc
-    haskell-language-server
-    ormolu
     hlint
     # wlr-randr
     # usbutils
     grim
-    lazydocker
-    secretspec
-    docker
     jdk25
     gradle_9
     rofi
     unzip
     # lazydocker
     pandoc
-    posting
-    udiskie
     nvd
-    glab
     onlyoffice-desktopeditors
   ];
 

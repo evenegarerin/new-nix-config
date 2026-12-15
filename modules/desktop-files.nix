@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 let
-  terminal = "kitty";
+  terminal = config.my.terminal;
 
   tuiApp = lib.types.submodule (
     { name, ... }:
@@ -56,10 +56,15 @@ let
 in
 
 {
+  options.my.terminal = lib.mkOption {
+    type = lib.types.str;
+    description = "Terminal command that desktop entries of terminal programs open them in.";
+  };
+
   options.my.tuiApps = lib.mkOption {
     type = lib.types.attrsOf tuiApp;
     default = { };
-    description = "Terminal programs that get a desktop entry opening them in ${terminal}, keyed by the entry and window class name.";
+    description = "Terminal programs that get a desktop entry opening them in my.terminal, keyed by the entry and window class name.";
   };
 
   config = {

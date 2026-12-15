@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./bluetooth.nix ];
+
   environment.systemPackages = [ pkgs.bluetui ];
 
   my.tuiApps.bluetui = {

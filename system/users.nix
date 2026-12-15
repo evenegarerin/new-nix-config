@@ -31,7 +31,6 @@ in
         "networkmanager"
         "wheel"
         "i2c"
-        "docker"
         "libvirtd"
         "keyd"
         "input"

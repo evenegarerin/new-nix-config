@@ -23,15 +23,40 @@ let
       exec nvim "$@"
     fi
 
-    dir=$(zoxide query -i) && cd "$dir"
+    dir=$(${pkgs.zoxide}/bin/zoxide query -i) && cd "$dir"
     exec nvim "''${dir:-.}"
   '';
 in
 {
-  environment.systemPackages = [
-    pkgs.neovim
-    parsers
-  ];
+  environment.systemPackages =
+    [
+      pkgs.neovim
+      parsers
+    ]
+    ++ (with pkgs; [
+      nixd
+      nixfmt
+      lua-language-server
+      stylua
+      shfmt
+      taplo
+      typescript-language-server
+      vscode-langservers-extracted
+      bash-language-server
+      yaml-language-server
+      marksman
+      pyright
+      ruff
+      texlab
+      haskell-language-server
+      ormolu
+      elmPackages.elm-language-server
+      elmPackages.elm-format
+      prettier
+      ripgrep
+      fd
+      fzf
+    ]);
   environment.pathsToLink = [ "/share/nvim" ];
 
   environment.variables.EDITOR = "nvim";

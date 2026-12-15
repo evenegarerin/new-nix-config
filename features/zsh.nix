@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  environment.systemPackages = [ pkgs.fzf ];
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;

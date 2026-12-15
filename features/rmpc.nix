@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./mpd.nix ];
+
   environment.systemPackages = [ pkgs.rmpc ];
 
   my.tuiApps.rmpc = {

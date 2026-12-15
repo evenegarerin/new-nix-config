@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   pkgs-unstable,
@@ -25,7 +26,13 @@ let
   );
 in
 {
-  imports = [ ../selfBuild/hyprland-session-restore.nix ];
+  imports = [
+    ../selfBuild/hyprland-session-restore.nix
+    ./kitty.nix
+    ./quickshell.nix
+    ./swaync.nix
+    ./walker.nix
+  ];
 
   programs.hyprland = {
     enable = true;
@@ -36,12 +43,34 @@ in
 
   services.hyprland-session-restore.enable = true;
 
+  services.greetd = {
+    enable = true;
+    settings = {
+      initial_session = {
+        command = "uwsm start -e -D Hyprland -- hyprland.desktop -- --locked-cmd hyprlock";
+        user = config.my.user;
+      };
+      default_session = {
+        command = "${lib.getExe pkgs.tuigreet} --time --remember --cmd 'uwsm start -e -D Hyprland -- hyprland.desktop'";
+        user = "greeter";
+      };
+    };
+  };
+
   environment.systemPackages =
     (with pkgs; [
       hyprcursor
       hyprpaper
       hyprlock
       hypridle
+      playerctl
+      brightnessctl
+      wl-clipboard
+      wl-clip-persist
+      udiskie
+      networkmanagerapplet
+      cmd-polkit
+      blueman
     ])
     ++ [ hyprlockWrapper ]
     ++ (with pkgs-unstable; [

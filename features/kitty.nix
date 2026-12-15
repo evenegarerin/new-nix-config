@@ -1,9 +1,11 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   environment.systemPackages = [ pkgs.kitty ];
 
-  environment.variables.TERMINAL = "kitty";
+  my.terminal = "kitty";
+
+  environment.variables.TERMINAL = config.my.terminal;
 
   my.links.".config/kitty" = "kitty";
 }

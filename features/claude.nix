@@ -1,7 +1,10 @@
-{ pkgs-unstable, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
-  environment.systemPackages = [ pkgs-unstable.claude-code ];
+  environment.systemPackages = [
+    pkgs-unstable.claude-code
+    pkgs.jq
+  ];
 
   my.links = {
     ".claude/keybindings.json" = "claude/keybindings.json";

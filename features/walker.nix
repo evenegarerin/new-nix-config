@@ -1,7 +1,10 @@
 { pkgs, ... }:
 
 {
-  environment.systemPackages = [ pkgs.walker ];
+  environment.systemPackages = [
+    pkgs.walker
+    pkgs.jq
+  ];
 
   services.elephant.enable = true;
 
