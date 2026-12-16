@@ -42,8 +42,8 @@ in
   config = {
     my.theme = {
       gtk = {
-        name = "Andromeda";
-        package = pkgs.andromeda-gtk-theme;
+        name = "Sweet-Dark";
+        package = pkgs.sweet;
       };
 
       icons = {
