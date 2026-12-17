@@ -9,7 +9,7 @@
   "editor.fontFamily": "'Droid Sans Mono', 'monospace', monospace, 'JetBrainsMono Nerd Font'",
   "cSpell.language": "en,de-De",
   "git.openRepositoryInParentFolders": "always",
-  "extensions.autoUpdate": false,
+  "extensions.autoUpdate": "off",
   "update.mode": "manual",
   "python.analysis.typeCheckingMode": "standard",
   "workbench.startupEditor": "none",

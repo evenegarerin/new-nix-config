@@ -15,7 +15,7 @@ theme = "subtle"
 volume = 0.5
 
 [whisper]
-backend = "local"
+mode = "local"
 model = "large-v3-turbo"            # most accurate model voxtype offers
 language = ["en", "de"]             # detect between English and German only
 translate = false
@@ -27,7 +27,7 @@ streaming = false                   # streaming would force toggle mode
 
 [output]
 mode = "paste"
-paste_keys = "auto"      # ctrl+v in apps, ctrl+shift+v in terminals
+paste_keys = "shift+insert"
 restore_clipboard = true # put old clipboard back afterwards
 
 # i might want on_demand_loading, gpu_isolation, eager_processing and streaming to be true, needs testing.
