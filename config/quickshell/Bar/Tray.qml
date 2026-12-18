@@ -9,6 +9,8 @@ import Quickshell.Services.SystemTray
 RowLayout {
   spacing: 10
 
+  readonly property var menuOnlyIds: ["udiskie", "nm-applet"]
+
   // keep the slab from reserving a gap when nothing is in the tray
   visible: SystemTray.items.values.length > 0
 
@@ -55,7 +57,7 @@ RowLayout {
         onClicked: mouse => {
           if (mouse.button === Qt.MiddleButton)
             modelData.secondaryActivate();
-          else if (mouse.button === Qt.RightButton || modelData.onlyMenu)
+          else if (mouse.button === Qt.RightButton || modelData.onlyMenu || (modelData.hasMenu && menuOnlyIds.includes(modelData.id)))
             showMenu(mouse);
           else
             modelData.activate();
