@@ -14,6 +14,6 @@ BarText {
       return "";
     if (device)
       return " " + (device.alias || device.name || "");
-    return "";
+    return " noop";
   }
 }

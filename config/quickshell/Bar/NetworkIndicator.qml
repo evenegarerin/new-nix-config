@@ -17,6 +17,6 @@ BarText {
       return "  " + wifiNetwork.name;
     if (wifi)
       return "  ";
-    return " no connection";
+    return " noop";
   }
 }
