@@ -118,7 +118,6 @@
     previousTab: () => cycleTabs(-1),
     openOmnibar: () => omnibar.open(),
     openOmnibarNewTab: () => omnibar.open({ newTab: true }),
-    openOmnibarBookmarks: () => omnibar.open({ sources: "bookmarks", selectFirst: true }),
     openOmnibarBookmarksNewTab: () =>
       omnibar.open({ sources: "bookmarks", newTab: true, selectFirst: true }),
     openOmnibarTabs: () => omnibar.open({ sources: "tabs", selectFirst: true }),

@@ -11,7 +11,6 @@ export const BINDINGS = {
   gg: "scrollToTop",
   G: "scrollToBottom",
   O: "openOmnibarNewTab",
-  b: "openOmnibarBookmarks",
   B: "openOmnibarBookmarksNewTab",
   T: "openOmnibarTabs",
   m: "tabGroupMenu",
@@ -63,7 +62,6 @@ export const HELP = [
   ["Opening pages", [
     ["openOmnibar", "Open a URL, bookmark or history entry"],
     ["openOmnibarNewTab", "Open a URL, bookmark or history entry in a new tab"],
-    ["openOmnibarBookmarks", "Open a bookmark"],
     ["openOmnibarBookmarksNewTab", "Open a bookmark in a new tab"],
     ["editUrl", "Edit the current URL"],
   ]],
@@ -90,7 +88,7 @@ export function keysFor(command) {
 export const BROWSER_COMMANDS = new Set([
   "find", "findNext", "findPrevious", "newTab", "closeTab", "restoreTab",
   "goBack", "goForward", "nextTab", "previousTab",
-  "openOmnibar", "openOmnibarNewTab", "openOmnibarBookmarks",
+  "openOmnibar", "openOmnibarNewTab",
   "openOmnibarBookmarksNewTab", "openOmnibarTabs",
   "editUrl", "reload", "reloadHard", "copyUrl",
   "openClipboardUrl", "openClipboardUrlNewTab", "tabGroupMenu", "tabGroupToggle",
@@ -98,7 +96,7 @@ export const BROWSER_COMMANDS = new Set([
 ]);
 
 export const WINDOW_KEYS = new Set([
-  "p", "P", "J", "K", "O", "b", "B", "ge", "t", "x", "T", "m", "V",
+  "p", "P", "J", "K", "O", "B", "ge", "t", "x", "T", "m", "V",
 ]);
 
 const REPEATABLE = new Set(["findNext", "findPrevious", "nextTab", "previousTab"]);
