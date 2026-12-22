@@ -89,6 +89,14 @@
       {
         "Title": "cs guessr",
         "URL": "https://blast.tv/cs-guessr"
+      },
+      {
+        "Title": "logiquiz",
+        "URL": "https://www.logiquiz.com/"
+      },
+      {
+        "Title": "middleword",
+        "URL": "https://pzlgames.com/games/middleword/"
       }
     ],
     "NoDefaultBookmarks": true,
