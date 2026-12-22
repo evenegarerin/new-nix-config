@@ -53,8 +53,45 @@
       {
         "Title": "youtube",
         "URL": "https://youtube.com/"
+      },
+      {
+        "Title": "nix packages",
+        "URL": "https://search.nixos.org/packages"
+      },
+      {
+        "Title": "home manager",
+        "URL": "https://home-manager-options.extranix.com"
+      },
+      {
+        "Title": "hyprland wiki",
+        "URL": "https://wiki.hypr.land"
+      },
+      {
+        "Title": "teams",
+        "URL": "https://teams.microsoft.com"
+      },
+      {
+        "Title": "outlook",
+        "URL": "https://outlook.office.com/mail"
+      },
+      {
+        "Title": "gmail",
+        "URL": "https://mail.google.com"
+      },
+      {
+        "Title": "advent of code",
+        "URL": "https://adventofcode.com"
+      },
+      {
+        "Title": "seterra",
+        "URL": "https://www.geoguessr.com/quiz/seterra"
+      },
+      {
+        "Title": "cs guessr",
+        "URL": "https://blast.tv/cs-guessr"
       }
     ],
+    "NoDefaultBookmarks": true,
     "RequestedLocales": ["en-US", "de"],
     "Preferences": {
       "widget.use-xdg-desktop-portal.file-picker": {
