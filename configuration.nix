@@ -21,6 +21,7 @@
     ./features/docker.nix
     ./features/espanso.nix
     ./features/firefox.nix
+    ./features/gitview.nix
     ./features/gnupg.nix
     ./features/herdr.nix
     ./features/hyprland.nix
