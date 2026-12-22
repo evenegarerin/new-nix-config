@@ -24,6 +24,36 @@ let
       exit "$status"
     ''
   );
+
+  kbdLight = pkgs.writeShellScriptBin "kbd-light" ''
+    bctl=${pkgs.brightnessctl}/bin/brightnessctl
+    state="''${XDG_RUNTIME_DIR:-/tmp}/kbd-light"
+
+    case "$1" in
+      off)
+        [ -d "$state" ] && exit 0
+        mkdir -p "$state"
+        for d in /sys/class/leds/*kbd_backlight*; do
+          [ -e "$d" ] || continue
+          name="''${d##*/}"
+          cat "$d/brightness" > "$state/$name"
+          $bctl -q -d "$name" set 0
+        done
+        ;;
+      restore)
+        [ -d "$state" ] || exit 0
+        for f in "$state"/*; do
+          [ -e "$f" ] || continue
+          $bctl -q -d "''${f##*/}" set "$(cat "$f")"
+        done
+        rm -rf "$state"
+        ;;
+      *)
+        echo "usage: kbd-light off|restore" >&2
+        exit 1
+        ;;
+    esac
+  '';
 in
 {
   imports = [
@@ -72,7 +102,10 @@ in
       cmd-polkit
       blueman
     ])
-    ++ [ hyprlockWrapper ]
+    ++ [
+      hyprlockWrapper
+      kbdLight
+    ]
     ++ (with pkgs-unstable; [
       hyprshot
       hyprmod
