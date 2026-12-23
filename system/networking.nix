@@ -14,12 +14,17 @@
       type = "basic";
       source = pkgs.writeShellScript "wifi-off-on-lan" ''
         nmcli=${pkgs.networkmanager}/bin/nmcli
+        marker=/var/lib/NetworkManager/wifi-off-on-lan
 
         case "$2" in up|down) ;; *) exit 0 ;; esac
 
         if $nmcli -t -f TYPE,STATE device | grep -q '^ethernet:connected$'; then
-          $nmcli radio wifi off
-        else
+          if [ "$($nmcli radio wifi)" = enabled ]; then
+            touch "$marker"
+            $nmcli radio wifi off
+          fi
+        elif [ -e "$marker" ]; then
+          rm "$marker"
           $nmcli radio wifi on
         fi
       '';

@@ -337,14 +337,17 @@ api.nvim_create_autocmd("BufReadPre", {
     local filesize = utils.filesize(fpath)
 
     if filesize and filesize / (1024 * 1024) > file_size_limit then
-      vim.o.eventignore = "all"
+      vim.o.eventignore = "BufReadPost,FileType"
+      vim.schedule(function()
+        vim.o.eventignore = ""
+      end)
 
       -- show ruler
       vim.o.ruler = true
 
       --  turning off relative number helps a lot
-      vim.wo.relativenumber = false
-      vim.wo.number = false
+      vim.wo[0][0].relativenumber = false
+      vim.wo[0][0].number = false
 
       vim.bo.swapfile = false
       vim.bo.bufhidden = "unload"

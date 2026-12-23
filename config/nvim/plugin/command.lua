@@ -1,5 +1,3 @@
-local utils = require("utils")
-
 -- Copy file path to clipboard
 vim.api.nvim_create_user_command("CopyPath", function(context)
   local full_path = vim.fn.glob("%:p")
@@ -39,36 +37,17 @@ end, {
 
 -- JSON format part of or the whole file
 vim.api.nvim_create_user_command("JSONFormat", function(context)
-  local range = context["range"]
-  local line1 = context["line1"]
-  local line2 = context["line2"]
-
-  local python_cmd = nil
-
-  if utils.executable("python3") then
-    python_cmd = "python3"
-  elseif utils.executable("python") then
-    python_cmd = "python"
-  else
-    vim.print("No python executable found")
+  local lines = vim.api.nvim_buf_get_lines(0, context.line1 - 1, context.line2, false)
+  local result = vim.system(
+    { "python3", "-m", "json.tool", "--indent", "2", "--no-ensure-ascii" },
+    { stdin = lines, text = true }
+  ):wait()
+  if result.code ~= 0 then
+    vim.notify(vim.trim(result.stderr), vim.log.levels.ERROR)
     return
   end
-
-  if range == 0 then
-    -- the command is invoked without range, then we assume whole buffer
-    local cmd_str = string.format("%s,%s!%s -m json.tool --indent 2", line1, line2, python_cmd)
-    vim.fn.execute(cmd_str)
-  elseif range == 2 then
-    -- the command is invoked with some range
-    -- for this to work, the mapping has to call this command with `:JSONFormat`,
-    -- <cmd>JSONFormat won't work, the range can not be passed with `<cmd>`.
-    -- See also: https://www.reddit.com/r/neovim/comments/17xxehz/how_to_correctly_get_line_ranges_from_command/
-    local cmd_str = string.format("%s,%s!%s -m json.tool --indent 2", line1, line2, python_cmd)
-    vim.fn.execute(cmd_str)
-  else
-    local msg = string.format("unsupported range: %s", range)
-    vim.api.nvim_echo({ { msg } }, true, { err = true })
-  end
+  local formatted = vim.split(vim.trim(result.stdout), "\n")
+  vim.api.nvim_buf_set_lines(0, context.line1 - 1, context.line2, false, formatted)
 end, {
   desc = "Format JSON string",
   range = "%",

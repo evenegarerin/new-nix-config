@@ -73,7 +73,7 @@ in
     icon = "nvim";
   };
 
-  xdg.mime.defaultApplications."application/json" = [ "nvim" ];
+  xdg.mime.defaultApplications."application/json" = [ "nvim.desktop" ];
 
   my.links.".config/nvim" = "nvim";
 }

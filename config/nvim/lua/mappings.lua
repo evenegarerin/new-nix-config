@@ -102,7 +102,7 @@ keymap.set({ "n", "x" }, "d", '"_d')
 keymap.set("x", "c", '"_c')
 
 -- Replace a visual selection without clobbering the register
-keymap.set("x", "p", '"_c<Esc>p')
+keymap.set("x", "p", "P")
 
 keymap.set("n", "<leader>y", "<cmd>%yank<cr>", { desc = "yank entire buffer" })
 

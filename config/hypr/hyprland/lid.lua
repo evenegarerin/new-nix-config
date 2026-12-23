@@ -27,14 +27,14 @@ end
 
 hl.bind("switch:on:Lid Switch", function()
   if #(hl.get_monitors()) <= 1 then
-    hl.exec_cmd("hyprlock --immediate-render")
+    hl.exec_cmd("pidof hyprlock || hyprlock --immediate-render")
 
     return
   end
 
   hl.monitor(merge(monitor_defaults, { output = panel, disabled = true }))
-end, { description = "Turn off monitor on lid close" })
+end, { description = "Turn off monitor on lid close", locked = true })
 
 hl.bind("switch:off:Lid Switch", function()
   hl.monitor(merge(monitor_defaults, { output = panel, disabled = false }))
-end, { description = "Turn on monitor on lid open" })
+end, { description = "Turn on monitor on lid open", locked = true })
