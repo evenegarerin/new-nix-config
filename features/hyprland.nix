@@ -73,6 +73,8 @@ in
 
   services.hyprland-session-restore.enable = true;
 
+  security.pam.services.hyprlock = { };
+
   services.greetd = {
     enable = true;
     settings = {

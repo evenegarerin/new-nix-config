@@ -18,6 +18,11 @@ in
     randomizedDelaySec = "5min";
   };
 
+  programs.git = {
+    enable = true;
+    config.safe.directory = flakeDir;
+  };
+
   systemd.services.nixos-upgrade.serviceConfig.ExecStartPre =
     "${pkgs.util-linux}/bin/runuser -u ${user} -- ${pkgs.coreutils}/bin/env HOME=${home} nix flake update --flake ${flakeDir}";
 }
