@@ -26,7 +26,7 @@ in
         sha256 = "1mx679fbc4d9x4bnqajqx5a95y1lfasvf90pbqkh9sm3ch945p40";
       }
     );
-    policies = (builtins.fromJSON (builtins.readFile "${config.my.configDir}/firefox/policies.json")).policies;
+    policies = (builtins.fromJSON (builtins.readFile ../config/firefox/policies.json)).policies;
   };
 
   environment.variables.BROWSER = "firefox";
