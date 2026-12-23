@@ -42,8 +42,8 @@ in
   config = {
     my.theme = {
       gtk = {
-        name = "Sweet-Dark";
-        package = pkgs.sweet;
+        name = "adw-gtk3-dark";
+        package = pkgs.adw-gtk3;
       };
 
       icons = {
