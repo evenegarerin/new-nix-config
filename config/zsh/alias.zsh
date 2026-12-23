@@ -11,6 +11,8 @@ alias ll='ls -lh'
 alias la='ls -lAh'
 alias lsa='ls -lah'
 
+alias lg='lazygit'
+
 mkdir() {
   command mkdir "$@" || return
   local last="${@[-1]}"
