@@ -107,3 +107,10 @@ type = "popup"
 command = "lazygit"
 width = "90%"
 height = "90%"
+
+[[keys.command]]
+key = "prefix+d"
+type = "popup"
+command = "lazydocker"
+width = "90%"
+height = "90%"
