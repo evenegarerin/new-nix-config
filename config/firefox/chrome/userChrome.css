@@ -1,93 +1,46 @@
+/*top bar */
 #tabs-newtab-button,
-#vertical-tabs-newtab-button {
-  display: none !important;
-}
-
-.buttons-wrapper:has(.tools-and-extensions) {
-  visibility: hidden !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  overflow: hidden !important;
-}
-
-#sidebar-main,
-#sidebar-main[sidebar-launcher-expanded] {
-  width: fit-content !important;
-  min-width: 0 !important;
-  max-width: 56px !important;
-  overflow: hidden !important;
-}
-
-#sidebar-tools-and-extensions-splitter {
-  display: none !important;
-}
-
-.tab-close-button {
-  display: none !important;
-}
-
-#tabbrowser-tabs[orient="vertical"][expanded] .tab-label-container {
-  display: none !important;
-}
-
-#tabbrowser-tabs[orient="vertical"][expanded] .tab-content {
-  justify-content: center !important;
-}
-
-#sidebar-launcher-splitter {
-  display: none !important;
-}
-
-#sidebar-button {
-  display: none !important;
-}
-
-#back-button {
-  display: none !important;
-}
-
-#forward-button {
-  display: none !important;
-}
-
-#stop-reload-button {
-  display: none !important;
-}
-
+#ipprotection-button,
+#sidebar-button,
+#back-button,
+#forward-button,
+#forward-button,
+#forward-button,
+#stop-reload-button,
+#PanelUI-button,
+#alltabs-button,
+#fxa-toolbar-menu-button,
 #home-button {
-  display: none !important;
-}
-
-#fxa-toolbar-menu-button {
-  display: none !important;
-}
-
-#alltabs-button {
-  display: none !important;
-}
-
-#PanelUI-button {
   display: none !important;
 }
 
 #nav-bar-customization-target {
   padding-inline-start: 220px !important;
+  /* offset for missing numbers */
 }
 
-#tabbrowser-tabs[orient="vertical"],
-#tabbrowser-tabs[orient="vertical"] #tabbrowser-arrowscrollbox {
-  min-width: 0 !important;
-  max-width: 100% !important;
+/* general tabs */
+.tab-close-button {
+  display: none !important;
 }
+
+/* vertical tabs */
+#sidebar-launcher-splitter,
+#vertical-tabs-newtab-button,
+#sidebar-tools-and-extensions-splitter,
+button-group.tools-and-extensions {
+  display: none !important;
+}
+
+/* vertical tab groups */
+/* everything below not cleaned up */
 
 #tabbrowser-tabs[orient="vertical"] tab-group {
   --tab-group-tint: 65%;
   --tab-group-backdrop: light-dark(rgb(249, 249, 251), rgb(28, 27, 34));
-  --tab-group-subtle: color-mix(
-    in oklab,
-    var(--tab-group-color) var(--tab-group-tint),
-    var(--tab-group-backdrop)
-  );
+  --tab-group-subtle: color-mix(in oklab,
+      var(--tab-group-color) var(--tab-group-tint),
+      var(--tab-group-backdrop));
 
   display: flex !important;
   flex-direction: column !important;
@@ -97,11 +50,9 @@
   border-style: solid !important;
   border-color: var(--tab-group-subtle) !important;
   border-radius: 14px !important;
-  background-color: color-mix(
-    in oklab,
-    var(--tab-group-subtle) 22%,
-    transparent
-  ) !important;
+  background-color: color-mix(in oklab,
+      var(--tab-group-subtle) 22%,
+      transparent) !important;
 }
 
 #tabbrowser-tabs[orient="vertical"] tab-group .tab-group-label {
@@ -109,24 +60,23 @@
   color: inherit !important;
 }
 
-#tabbrowser-tabs[orient="vertical"] tab-group > .tabbrowser-tab {
+#tabbrowser-tabs[orient="vertical"] tab-group>.tabbrowser-tab {
   margin-inline: 0 !important;
   padding-inline: 0 !important;
   min-width: 0 !important;
   max-width: 100% !important;
 }
-#tabbrowser-tabs[orient="vertical"] tab-group > .tabbrowser-tab .tab-stack,
-#tabbrowser-tabs[orient="vertical"] tab-group > .tabbrowser-tab .tab-content {
+
+#tabbrowser-tabs[orient="vertical"] tab-group>.tabbrowser-tab .tab-stack,
+#tabbrowser-tabs[orient="vertical"] tab-group>.tabbrowser-tab .tab-content {
   width: 100% !important;
   min-width: 0 !important;
   padding-inline: 0 !important;
   margin-inline: 0 !important;
   justify-content: center !important;
 }
-#tabbrowser-tabs[orient="vertical"]
-  tab-group
-  > .tabbrowser-tab
-  .tab-background {
+
+#tabbrowser-tabs[orient="vertical"] tab-group>.tabbrowser-tab .tab-background {
   margin-inline: 3px !important;
 }
 
@@ -134,9 +84,7 @@
   display: none !important;
 }
 
-#tabbrowser-tabs[orient="vertical"]
-  tab-group:not([collapsed])
-  > .tab-group-label-container {
+#tabbrowser-tabs[orient="vertical"] tab-group:not([collapsed])>.tab-group-label-container {
   display: none !important;
 }
 
@@ -145,9 +93,8 @@
   background-color: transparent !important;
   padding: 0 !important;
 }
-#tabbrowser-tabs[orient="vertical"]
-  tab-group[collapsed]
-  > .tab-group-label-container {
+
+#tabbrowser-tabs[orient="vertical"] tab-group[collapsed]>.tab-group-label-container {
   width: 100% !important;
   margin-inline: 0 !important;
   padding-inline: 0 !important;
@@ -158,22 +105,14 @@
 #tabbrowser-tabs[orient="vertical"] tab-group {
   counter-reset: grouptabs;
 }
-#tabbrowser-tabs[orient="vertical"] tab-group > .tabbrowser-tab,
-#tabbrowser-tabs[orient="vertical"]
-  tab-group
-  > tab-split-view-wrapper
-  > .tabbrowser-tab {
+
+#tabbrowser-tabs[orient="vertical"] tab-group>.tabbrowser-tab,
+#tabbrowser-tabs[orient="vertical"] tab-group>tab-split-view-wrapper>.tabbrowser-tab {
   counter-increment: grouptabs;
 }
-#tabbrowser-tabs[orient="vertical"]
-  tab-group:not([collapsed]):not(
-    :has(
-      > .tabbrowser-tab[selected],
-      > tab-split-view-wrapper > .tabbrowser-tab[selected]
-    )
-  )
-  > :is(.tabbrowser-tab, tab-split-view-wrapper)
-  ~ :is(.tabbrowser-tab, tab-split-view-wrapper) {
+
+#tabbrowser-tabs[orient="vertical"] tab-group:not([collapsed]):not( :has(> .tabbrowser-tab[selected],
+    > tab-split-view-wrapper > .tabbrowser-tab[selected]))> :is(.tabbrowser-tab, tab-split-view-wrapper)~ :is(.tabbrowser-tab, tab-split-view-wrapper) {
   order: 2;
   visibility: hidden !important;
   height: 0 !important;
@@ -183,13 +122,9 @@
   padding-block: 0 !important;
   overflow: hidden !important;
 }
-#tabbrowser-tabs[orient="vertical"]
-  tab-group:not([collapsed]):not(
-    :has(
-      > .tabbrowser-tab[selected],
-      > tab-split-view-wrapper > .tabbrowser-tab[selected]
-    )
-  )::after {
+
+#tabbrowser-tabs[orient="vertical"] tab-group:not([collapsed]):not( :has(> .tabbrowser-tab[selected],
+    > tab-split-view-wrapper > .tabbrowser-tab[selected]))::after {
   order: 1;
   content: counter(grouptabs);
   display: flex;
@@ -208,52 +143,40 @@
   line-height: 1;
 }
 
-scrollbox[part="scrollbox"][orient="vertical"][smoothscroll="true"]
-  > slot[part="items-wrapper"] {
+scrollbox[part="scrollbox"][orient="vertical"][smoothscroll="true"]>slot[part="items-wrapper"] {
   flex-shrink: 1 !important;
   min-height: 0 !important;
 }
-#tabbrowser-tabs[orient="vertical"] #tabbrowser-arrowscrollbox > * {
+
+#tabbrowser-tabs[orient="vertical"] #tabbrowser-arrowscrollbox>* {
   flex-shrink: 0 !important;
 }
-#tabbrowser-tabs[orient="vertical"]
-  #tabbrowser-arrowscrollbox
-  > tab-group:not([collapsed]):has(
-    > .tabbrowser-tab[selected],
-    > tab-split-view-wrapper > .tabbrowser-tab[selected]
-  ) {
+
+#tabbrowser-tabs[orient="vertical"] #tabbrowser-arrowscrollbox>tab-group:not([collapsed]):has(> .tabbrowser-tab[selected],
+  > tab-split-view-wrapper > .tabbrowser-tab[selected]) {
   flex: 0 1 auto !important;
   max-height: none !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   scrollbar-width: none;
 }
-#tabbrowser-tabs[orient="vertical"]
-  #tabbrowser-arrowscrollbox
-  > tab-group:not([collapsed]):has(
-    > .tabbrowser-tab[selected],
-    > tab-split-view-wrapper > .tabbrowser-tab[selected]
-  ):has(> .tabbrowser-tab:nth-of-type(4)) {
+
+#tabbrowser-tabs[orient="vertical"] #tabbrowser-arrowscrollbox>tab-group:not([collapsed]):has(> .tabbrowser-tab[selected],
+  > tab-split-view-wrapper > .tabbrowser-tab[selected]):has(> .tabbrowser-tab:nth-of-type(4)) {
   min-height: 120px !important;
 }
-#tabbrowser-tabs[orient="vertical"]
-  #tabbrowser-arrowscrollbox
-  > tab-group:not([collapsed]):has(
-    > .tabbrowser-tab[selected],
-    > tab-split-view-wrapper > .tabbrowser-tab[selected]
-  ):not(:has(> .tabbrowser-tab:nth-of-type(4))) {
+
+#tabbrowser-tabs[orient="vertical"] #tabbrowser-arrowscrollbox>tab-group:not([collapsed]):has(> .tabbrowser-tab[selected],
+  > tab-split-view-wrapper > .tabbrowser-tab[selected]):not(:has(> .tabbrowser-tab:nth-of-type(4))) {
   flex-shrink: 0 !important;
 }
 
-#tabbrowser-tabpanels[splitview]
-  .split-view-panel.deck-selected
-  > .browserContainer {
+#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected>.browserContainer {
   border-color: #fff !important;
   outline: none !important;
 }
-#tabbrowser-tabpanels[splitview]
-  .split-view-panel.deck-selected
-  > .browserContainer:-moz-window-inactive {
+
+#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected>.browserContainer:-moz-window-inactive {
   border-color: var(--chrome-content-separator-color) !important;
 }
 
@@ -261,18 +184,18 @@ scrollbox[part="scrollbox"][orient="vertical"][smoothscroll="true"]
   padding: 0 !important;
   margin-inline-start: 3px !important;
 }
+
 #tabbrowser-tabs tab-split-view-wrapper {
   background-color: transparent !important;
   outline: none !important;
 }
-#tabbrowser-tabs[orient="vertical"]:not([expanded])
-  tab-split-view-wrapper
-  > .tabbrowser-tab {
+
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) tab-split-view-wrapper>.tabbrowser-tab {
   position: relative;
   z-index: 1;
 }
-#tabbrowser-tabs[orient="vertical"]:not([expanded])
-  tab-split-view-wrapper::before {
+
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) tab-split-view-wrapper::before {
   content: "";
   position: absolute;
   z-index: 0;
@@ -281,19 +204,15 @@ scrollbox[part="scrollbox"][orient="vertical"][smoothscroll="true"]
   top: 16px;
   bottom: 16px;
   pointer-events: none;
-  background: linear-gradient(
-    to right,
-    rgb(255 255 255 / 0.5) 0 1px,
-    transparent 1px 3px,
-    rgb(255 255 255 / 0.5) 3px 4px,
-    transparent 4px 6px,
-    rgb(255 255 255 / 0.5) 6px 7px
-  );
+  background: linear-gradient(to right,
+      rgb(255 255 255 / 0.5) 0 1px,
+      transparent 1px 3px,
+      rgb(255 255 255 / 0.5) 3px 4px,
+      transparent 4px 6px,
+      rgb(255 255 255 / 0.5) 6px 7px);
 }
-#tabbrowser-tabs
-  tab-split-view-wrapper:not([hasactivetab])
-  .tabbrowser-tab
-  > .tab-stack {
+
+#tabbrowser-tabs tab-split-view-wrapper:not([hasactivetab]) .tabbrowser-tab>.tab-stack {
   border-block-end: none !important;
   border-inline-start-color: transparent !important;
 }
