@@ -27,9 +27,15 @@
 /* vertical tabs */
 #sidebar-launcher-splitter,
 #vertical-tabs-newtab-button,
-#sidebar-tools-and-extensions-splitter,
-button-group.tools-and-extensions {
+#sidebar-tools-and-extensions-splitter {
   display: none !important;
+}
+
+button-group.tools-and-extensions {
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
 }
 
 /* vertical tab groups */
