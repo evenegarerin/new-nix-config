@@ -100,6 +100,7 @@
       }
     ],
     "NoDefaultBookmarks": true,
+    "DisplayBookmarksToolbar": "never",
     "RequestedLocales": ["en-US", "de"],
     "Preferences": {
       "widget.use-xdg-desktop-portal.file-picker": {
